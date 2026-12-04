@@ -3,7 +3,8 @@ import { onMounted, ref } from 'vue'
 import { ArrowDownTrayIcon, TrashIcon, PlusIcon } from '@heroicons/vue/24/outline'
 import Panel from '@/components/ui/Panel.vue'
 import DataTable from './DataTable.vue'
-import { api, API_BASE } from '@/lib/api'
+import { api } from '@/lib/api'
+import { apiBase } from '@/lib/servidor'
 import { supabase } from '@/lib/supabase'
 
 // Compartido por OLT (/olt-backups/:oltId) y MikroTik (/mikrotik-backups/:deviceId)
@@ -29,7 +30,7 @@ async function crear() {
 async function descargar(r: Record<string, unknown>) {
   error.value = ''
   const { data } = await supabase.auth.getSession()
-  const res = await fetch(`${API_BASE}/api${props.base}/${props.oltId}/${r.id}/download`, { headers: { Authorization: `Bearer ${data.session?.access_token}` } })
+  const res = await fetch(`${apiBase()}/api${props.base}/${props.oltId}/${r.id}/download`, { headers: { Authorization: `Bearer ${data.session?.access_token}` } })
   if (!res.ok) { error.value = 'No se pudo descargar'; return }
   // Usa el nombre que sugiere el servidor (equipo + fecha) y, si no llega, uno genérico
   const sugerido = /filename="([^"]+)"/.exec(res.headers.get('Content-Disposition') ?? '')?.[1]
