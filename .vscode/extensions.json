@@ -1,0 +1,6 @@
+{
+  "recommendations": [
+    "Vue.volar", "bradlc.vscode-tailwindcss", "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode", "eamodio.gitlens", "rangav.vscode-thunder-client", "Supabase.supabase-vscode"
+  ]
+}

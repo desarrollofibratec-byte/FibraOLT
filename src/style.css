@@ -1,0 +1,42 @@
+@import 'tailwindcss';
+@import './themes.css';
+
+/* Valores por defecto = tema «FibraOLT» (rojo). Los demás temas los redefinen en themes.css (generado por scripts/gen-themes.mjs) */
+@theme {
+  --color-brand-50: #eff6ff;
+  --color-brand-500: #2563eb;
+  --color-brand-600: #1d4ed8;
+  --color-brand-700: #1e40af;
+  --color-nav: #15171c;
+  --color-nav-hover: #262a33;
+  --color-nav-fg: #e5e7eb;
+  --color-nav-hi: #ffffff;
+  --color-nav-line: #2f343e;
+  --color-page: #f3f4f6;
+  --color-so-blue: #dc1c24;
+  --color-so-green: #16a34a;
+  --color-so-red: #b91c1c;
+  --color-so-amber: #f59e0b;
+  /* Acento para zonas de marca (login, textos destacados) */
+  --color-acc-300: #fca5a5;
+  --color-acc-400: #f87171;
+  --color-acc-500: #e11d2a;
+  --color-acc-600: #9f1018;
+}
+
+/* Logo sin fondo: variante con letras blancas para barras oscuras (casi todos los temas) y con letras negras para el tema Blanco */
+.logo-v-claro { display: none; }
+html[data-theme='claro'] .logo-v-oscuro { display: none; }
+html[data-theme='claro'] .logo-v-claro { display: block; }
+
+body { @apply bg-page text-slate-700 antialiased; font-family: 'Source Sans Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; transition: background-color .25s ease, color .25s ease; }
+
+/* Animaciones suaves del login (se desactivan si el sistema pide "reducir movimiento") */
+@keyframes fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes shake { 0%, 100% { transform: none; } 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+.anim-fade-up { animation: fade-up .55s cubic-bezier(.22, 1, .36, 1) both; }
+.anim-shake { animation: shake .4s ease; }
+.paso-enter-active, .paso-leave-active { transition: opacity .22s ease, transform .22s ease; }
+.paso-enter-from { opacity: 0; transform: translateY(10px); }
+.paso-leave-to { opacity: 0; transform: translateY(-8px); }
+@media (prefers-reduced-motion: reduce) { .anim-fade-up, .anim-shake { animation: none; } .paso-enter-active, .paso-leave-active { transition: none; } }

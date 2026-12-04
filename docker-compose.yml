@@ -1,0 +1,28 @@
+# GenieACS (TR-069) + Mongo propio. Solo necesario si el ISP gestiona CPEs por TR-069.
+services:
+  mongodb:
+    image: mongo:6
+    restart: unless-stopped
+    ports: ['127.0.0.1:27017:27017']   # solo este equipo: Mongo no tiene contraseña
+    volumes: [mongo_data:/data/db]
+
+  genieacs:
+    image: drumsergio/genieacs:1.2.16.6
+    restart: unless-stopped
+    depends_on: [mongodb]
+    environment:
+      GENIEACS_MONGODB_CONNECTION_URL: mongodb://mongodb/genieacs
+      GENIEACS_UI_JWT_SECRET: ${GENIEACS_UI_JWT_SECRET:?Falta GENIEACS_UI_JWT_SECRET en .env}
+    ports:
+      - '7547:7547'   # CWMP (las ONTs envian Inform aqui)
+      - '127.0.0.1:7557:7557'   # NBI (lo usa el backend): sin autenticación, solo accesible desde este equipo
+      - '7567:7567'   # FS
+      - '3001:3000'   # UI de GenieACS
+
+  # freeradius:  # opcional: solo si usas PPPoE/RADIUS (requiere ./radius/raddb)
+  #   image: freeradius/freeradius-server
+  #   ports: ['1812:1812/udp', '1813:1813/udp', '3799:3799/udp']
+  #   volumes: ['./radius/raddb:/etc/freeradius']
+
+volumes:
+  mongo_data:

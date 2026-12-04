@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es" data-theme="claro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FibraOLT — Gestión FTTH</title>
+    <meta name="description" content="Plataforma de gestión para ISPs de fibra óptica: OLT, clientes, red y facturación." />
+    <meta name="theme-color" content="#15171c" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Aplica el tema guardado ANTES de pintar, para que no haya parpadeo -->
+    <script>
+      try {
+        var t = localStorage.getItem('fibraolt_tema')
+        if (t && /^(claro|oscuro|azul|esmeralda|violeta)$/.test(t)) document.documentElement.setAttribute('data-theme', t)
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

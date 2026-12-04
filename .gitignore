@@ -1,0 +1,11 @@
+.env
+node_modules
+dist
+*.log
+server/.whatsapp-session/
+
+# Streaming (HLS generado)
+storage/
+
+# Capacitor / Android (se genera con cap add android)
+android/
